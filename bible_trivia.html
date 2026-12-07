@@ -98,9 +98,20 @@ footer{text-align:center; color:var(--sub); font-size:0.72em; margin-top:6px;}
     <div class="pill">🪙 <span id="coinVal">0</span></div>
   </div>
 
+  <div id="dailyVerseCard" class="card" style="padding:14px 18px;">
+    <div style="font-size:0.72em;color:var(--sub);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">✨ Verse of the Day</div>
+    <div id="dailyVerseText" style="font-size:1.02em;line-height:1.4;margin-bottom:4px;font-style:italic;"></div>
+    <div id="dailyVerseRef" style="color:var(--accent);font-size:0.85em;font-weight:bold;margin-bottom:6px;"></div>
+    <div id="dailyVerseThought" style="color:var(--sub);font-size:0.85em;"></div>
+  </div>
+
   <div id="stepBook" class="card">
-    <div class="stepTitle">1. Choose a book</div>
-    <div class="stepSub">All 66 books, every mode — hand-written questions, no AI at play time.</div>
+    <div class="stepTitle">1. Choose a book or topic</div>
+    <div class="stepSub">All 66 books, plus thematic topics — hand-written questions, no AI at play time.</div>
+    <div class="chip-row" id="categoryTabs">
+      <button class="chip selected" data-cat="books">📚 Books</button>
+      <button class="chip" data-cat="topics">🏷️ Topics</button>
+    </div>
     <div class="book-grid" id="bookGrid"></div>
   </div>
 
@@ -4410,9 +4421,240 @@ Jude: { easy: [
     {t:"fill", ref:"Jude 1:16", q:"\"These are ___, malcontents, following their own sinful desires; they are loud-mouthed boasters, showing favoritism to gain advantage.\"", opts:["grumblers","sinners","deceivers","scoffers"], a:"grumblers"},
     {t:"order", ref:"Jude 1:12", verse:"These are hidden reefs at your love feasts, as they feast with you without fear, shepherds feeding themselves; waterless clouds, swept along by winds; fruitless trees in late autumn, twice dead, uprooted;", q:"Arrange the verse in order:"},
     {t:"fill", ref:"Jude 1:23", q:"\"save others by snatching them out of the fire; to others show mercy with fear, hating even the ___ stained by the flesh.\"", opts:["garment","flesh","soul","heart"], a:"garment"},
+  ]},
+"Miracles of Jesus": { easy: [
+    {t:"mc", ref:"John 2:1-11", q:"What was Jesus' first recorded miracle?", opts:["Turning water into wine","Healing a leper","Walking on water","Feeding the 5,000"], a:"Turning water into wine"},
+    {t:"mc", ref:"Matthew 14:25", q:"Which miracle involved Jesus walking across a lake during a storm?", opts:["Walking on water","Calming the storm","Feeding the 5,000","Healing a blind man"], a:"Walking on water"},
+    {t:"mc", ref:"Mark 4:39", q:"How did Jesus calm a violent storm on the Sea of Galilee?", opts:["He rebuked the wind and waves","He told the disciples to row harder","He prayed for an hour first","He walked the boat to shore"], a:"He rebuked the wind and waves"},
+    {t:"mc", ref:"John 6:1-13", q:"With five loaves and two fish, Jesus fed how many people?", opts:["5,000 men, plus women and children","500","12","5,000 women only"], a:"5,000 men, plus women and children"},
+    {t:"mc", ref:"John 9", q:"What did Jesus use to heal a man born blind?", opts:["Mud made from spit and dirt","Pure water alone","Oil","A touch with no materials"], a:"Mud made from spit and dirt"},
+    {t:"mc", ref:"John 11", q:"Whom did Jesus raise from the dead after four days in the tomb?", opts:["Lazarus","Jairus' daughter","The widow's son at Nain","Tabitha"], a:"Lazarus"},
+    {t:"mc", ref:"Mark 2:1-12", q:"How did a paralyzed man's friends bring him to Jesus through a crowded house?", opts:["They lowered him through the roof","They pushed through the crowd","They waited outside","They carried him through a window"], a:"They lowered him through the roof"},
+    {t:"mc", ref:"Mark 5:1-20", q:"What name did a demon-possessed man give for the many demons inside him?", opts:["\"Legion\"","\"Beelzebub\"","\"Many\"","\"The Unclean\""], a:"\"Legion\""},
+    {t:"mc", ref:"Mark 5:25-34", q:"What happened when a woman who had bled for twelve years touched Jesus' garment?", opts:["She was instantly healed","Nothing happened","She was healed after a week","She fainted"], a:"She was instantly healed"},
+    {t:"mc", ref:"Luke 7:11-15", q:"In what town did Jesus raise a widow's only son from the dead during his funeral procession?", opts:["Nain","Capernaum","Bethany","Cana"], a:"Nain"},
+  ], medium: [
+    {t:"mc", ref:"John 5:1-9", q:"At the pool of Bethesda, how long had the man Jesus healed been an invalid?", opts:["38 years","12 years","7 years","70 years"], a:"38 years"},
+    {t:"mc", ref:"Luke 17:11-19", q:"After healing ten lepers, how many returned to thank Jesus?", opts:["One","All ten","None","Nine"], a:"One"},
+    {t:"mc", ref:"Matthew 8:5-13", q:"Whose servant did Jesus heal from a distance, remarking on the man's great faith?", opts:["A Roman centurion's","A Pharisee's","A tax collector's","A synagogue ruler's"], a:"A Roman centurion's"},
+    {t:"mc", ref:"Mark 7:31-37", q:"What two conditions did Jesus heal in a man by putting his fingers in the man's ears and touching his tongue?", opts:["Deafness and a speech impediment","Blindness and lameness","Leprosy and blindness","Paralysis and muteness"], a:"Deafness and a speech impediment"},
+    {t:"mc", ref:"John 4:46-54", q:"Jesus healed a royal official's son without even visiting him, speaking the word while in Cana as the boy lay sick where?", opts:["Capernaum","Jerusalem","Bethany","Nazareth"], a:"Capernaum"},
+    {t:"mc", ref:"Matthew 9:27-31", q:"What did Jesus touch to heal two blind men who followed him, according to their faith?", opts:["Their eyes","Their hands","Their foreheads","He only spoke a word"], a:"Their eyes"},
+    {t:"mc", ref:"Luke 13:10-13", q:"Jesus healed a woman who had been crippled for eighteen years by a spirit, meeting her where?", opts:["In the synagogue on the Sabbath","At the Temple gate","By the roadside","In her home"], a:"In the synagogue on the Sabbath"},
+    {t:"fill", ref:"Mark 6:50", q:"\"...Take heart; it is I. Do not be ___.\"", opts:["afraid","troubled","alarmed","worried"], a:"afraid"},
+    {t:"mc", ref:"John 21:1-11", q:"After the resurrection, Jesus performed a miracle with fish by the Sea of Galilee. How many fish were caught?", opts:["153","120","12","70"], a:"153"},
+    {t:"order", ref:"John 11:35", verse:"Jesus wept.", q:"Arrange the verse in order (shortest verse in the Bible!):"},
+  ], hard: [
+    {t:"mc", ref:"Matthew 17:24-27", q:"Jesus told Peter he would find a coin to pay the temple tax inside what?", opts:["The mouth of a fish","A buried jar","A merchant's stall","His own garment"], a:"The mouth of a fish"},
+    {t:"mc", ref:"John", q:"According to John's Gospel, Jesus performed how many major \"signs\" before his resurrection, as traditionally counted?", opts:["Seven","Three","Ten","Twelve"], a:"Seven"},
+    {t:"mc", ref:"Matthew 21:18-22", q:"What happened to a fig tree Jesus cursed for having no fruit?", opts:["It withered at once","It bore fruit the next day","It was uprooted by wind","Nothing happened"], a:"It withered at once"},
+    {t:"mc", ref:"Luke 22:50-51", q:"At Jesus' arrest, after a disciple cut off a man's ear with a sword, what did Jesus do?", opts:["Healed the man's ear","Rebuked the disciple only","Healed the disciple's hand","Did nothing"], a:"Healed the man's ear"},
+    {t:"mc", ref:"Mark 8:22-26", q:"At Bethsaida, Jesus healed a blind man in two stages — what did the man see in between?", opts:["\"Men that look like trees, walking\"","Nothing at all","Only bright light","His own reflection"], a:"\"Men that look like trees, walking\""},
+    {t:"mc", ref:"John 5:8-9", q:"At the pool of Bethesda, what command did Jesus give the paralyzed man to prove his healing?", opts:["\"Rise, take up your bed, and walk\"","\"Wash in the pool seven times\"","\"Go show yourself to the priest\"","\"Return home silently\""], a:"\"Rise, take up your bed, and walk\""},
+    {t:"mc", ref:"Matthew 14:28-31", q:"When Peter tried to walk on water to Jesus, what happened?", opts:["He began to sink after doubting","He walked the whole way easily","He refused to try","He fell in immediately"], a:"He began to sink after doubting"},
+    {t:"mc", ref:"Luke 5:1-11", q:"What miraculous catch of fish led Peter to fall at Jesus' knees in awe of his own sinfulness?", opts:["Nets so full they began to break","An empty net after all night","A single golden fish","A boat full of water"], a:"Nets so full they began to break"},
+    {t:"mc", ref:"Mark 5:35-43", q:"What Aramaic phrase did Jesus speak when raising Jairus' daughter, meaning \"Little girl, I say to you, arise\"?", opts:["\"Talitha cumi\"","\"Eli Eli lama sabachthani\"","\"Abba\"","\"Hosanna\""], a:"\"Talitha cumi\""},
+    {t:"mc", ref:"John 11:39-44", q:"Before raising Lazarus, Jesus had the stone rolled away despite Martha's warning about what?", opts:["The smell, since Lazarus had been dead four days","The guards stationed there","The crowd's anger","The Sabbath restrictions"], a:"The smell, since Lazarus had been dead four days"},
+  ]},
+"Parables of Jesus": { easy: [
+    {t:"mc", ref:"Luke 15:11-32", q:"Which parable tells of a father who welcomes home his wayward son?", opts:["The Prodigal Son","The Good Samaritan","The Lost Sheep","The Talents"], a:"The Prodigal Son"},
+    {t:"mc", ref:"Luke 10:25-37", q:"Which parable describes a traveler beaten by robbers and helped by an unlikely stranger?", opts:["The Good Samaritan","The Prodigal Son","The Rich Fool","The Sower"], a:"The Good Samaritan"},
+    {t:"mc", ref:"Luke 15:3-7", q:"Which parable describes a shepherd's joy at finding one lost sheep out of a hundred?", opts:["The Lost Sheep","The Lost Coin","The Good Shepherd","The Ninety-Nine"], a:"The Lost Sheep"},
+    {t:"mc", ref:"Matthew 13:3-9", q:"The Parable of the Sower describes seed falling on different kinds of what?", opts:["Soil","Water","Rock gardens","Trees"], a:"Soil"},
+    {t:"mc", ref:"Matthew 13:31-32", q:"Which parable compares the kingdom of heaven to a tiny seed that grows into a large tree?", opts:["The Mustard Seed","The Sower","The Wheat and Tares","The Leaven"], a:"The Mustard Seed"},
+    {t:"mc", ref:"Matthew 25:1-13", q:"Which parable tells of bridesmaids waiting with lamps, some prepared and some not?", opts:["The Ten Virgins","The Talents","The Wedding Feast","The Faithful Servant"], a:"The Ten Virgins"},
+    {t:"mc", ref:"Matthew 25:14-30", q:"Which parable describes servants entrusted with different amounts of money to invest while their master is away?", opts:["The Talents","The Ten Virgins","The Pearl","The Net"], a:"The Talents"},
+    {t:"mc", ref:"Luke 15:8-10", q:"Which parable, alongside the Prodigal Son, involves a woman searching for one lost coin?", opts:["The Lost Coin","The Widow's Mite","The Pearl","The Leaven"], a:"The Lost Coin"},
+    {t:"mc", ref:"Luke 18:9-14", q:"Which parable contrasts a self-righteous religious leader's prayer with a humble outcast's prayer?", opts:["The Pharisee and the Tax Collector","The Unjust Judge","The Good Samaritan","The Rich Fool"], a:"The Pharisee and the Tax Collector"},
+    {t:"mc", ref:"Luke 16:19-31", q:"Which parable contrasts the afterlife fates of a wealthy man and a poor beggar?", opts:["The Rich Man and Lazarus","The Rich Fool","The Prodigal Son","The Unjust Steward"], a:"The Rich Man and Lazarus"},
+  ], medium: [
+    {t:"mc", ref:"Matthew 13:24-30", q:"Which parable describes good wheat and weeds growing together until the harvest?", opts:["The Wheat and the Tares","The Sower","The Mustard Seed","The Net"], a:"The Wheat and the Tares"},
+    {t:"mc", ref:"Matthew 18:21-35", q:"Which parable teaches about forgiveness, involving a servant forgiven a huge debt who refuses to forgive a small one?", opts:["The Unforgiving Servant","The Prodigal Son","The Good Samaritan","The Talents"], a:"The Unforgiving Servant"},
+    {t:"mc", ref:"Luke 12:16-21", q:"Which parable describes a wealthy farmer who builds bigger barns, only to die that very night?", opts:["The Rich Fool","The Rich Man and Lazarus","The Talents","The Unjust Steward"], a:"The Rich Fool"},
+    {t:"mc", ref:"Matthew 20:1-16", q:"Which parable describes workers hired at different hours of the day but all paid the same wage?", opts:["The Laborers in the Vineyard","The Talents","The Two Sons","The Tenants"], a:"The Laborers in the Vineyard"},
+    {t:"mc", ref:"Luke 14:16-24", q:"Which parable tells of a great banquet whose invited guests make excuses, so the host invites the poor and outcast instead?", opts:["The Great Banquet","The Wedding Feast","The Ten Virgins","The Prodigal Son"], a:"The Great Banquet"},
+    {t:"mc", ref:"Matthew 21:33-41", q:"Which parable describes tenants who kill a vineyard owner's son, representing Israel's rejection of Jesus?", opts:["The Wicked Tenants","The Laborers in the Vineyard","The Barren Fig Tree","The Two Sons"], a:"The Wicked Tenants"},
+    {t:"mc", ref:"Luke 15:11-32", q:"In the Prodigal Son, what did the father do when he saw his son returning from far away?", opts:["Ran to him, embraced him, and kissed him","Waited for an apology first","Sent a servant to greet him","Refused to see him"], a:"Ran to him, embraced him, and kissed him"},
+    {t:"mc", ref:"Matthew 13:44", q:"Which short parable compares the kingdom of heaven to a treasure a man finds and sells everything to buy the field containing it?", opts:["The Hidden Treasure","The Pearl of Great Price","The Mustard Seed","The Leaven"], a:"The Hidden Treasure"},
+    {t:"mc", ref:"Matthew 13:45-46", q:"Which parable compares the kingdom of heaven to a merchant who sells everything for one costly pearl?", opts:["The Pearl of Great Price","The Hidden Treasure","The Net","The Sower"], a:"The Pearl of Great Price"},
+    {t:"fill", ref:"Luke 15:7", q:"\"...there will be more joy in heaven over one sinner who repents than over ninety-nine righteous persons who need no ___.\"", opts:["repentance","mercy","help","forgiveness"], a:"repentance"},
+  ], hard: [
+    {t:"mc", ref:"Luke 18:1-8", q:"Which parable describes a persistent widow who wears down an unjust judge until he grants her justice?", opts:["The Unjust Judge (Persistent Widow)","The Pharisee and Tax Collector","The Good Samaritan","The Rich Fool"], a:"The Unjust Judge (Persistent Widow)"},
+    {t:"mc", ref:"Luke 16:1-13", q:"Which puzzling parable describes a dishonest manager who is commended for shrewdly reducing debts owed to his master?", opts:["The Unjust/Shrewd Steward","The Talents","The Unforgiving Servant","The Rich Fool"], a:"The Unjust/Shrewd Steward"},
+    {t:"mc", ref:"Matthew 21:28-32", q:"Which short parable contrasts two sons, one who refuses then obeys his father, the other who agrees then disobeys?", opts:["The Two Sons","The Prodigal Son","The Wicked Tenants","The Talents"], a:"The Two Sons"},
+    {t:"mc", ref:"Mark 4:26-29", q:"Which parable, unique to Mark, compares the kingdom of God to seed that grows secretly, the farmer not knowing how?", opts:["The Growing Seed","The Sower","The Mustard Seed","The Wheat and Tares"], a:"The Growing Seed"},
+    {t:"mc", ref:"Matthew 13:47-50", q:"Which parable compares the kingdom of heaven to a net that catches fish of every kind, later sorted?", opts:["The Net","The Pearl","The Hidden Treasure","The Leaven"], a:"The Net"},
+    {t:"mc", ref:"Matthew 13:33", q:"Which tiny parable compares the kingdom of heaven to yeast a woman mixes into a large batch of flour?", opts:["The Leaven","The Mustard Seed","The Hidden Treasure","The Sower"], a:"The Leaven"},
+    {t:"mc", ref:"Luke 13:6-9", q:"Which parable describes a fig tree given one more year to bear fruit before being cut down?", opts:["The Barren Fig Tree","The Wicked Tenants","The Sower","The Mustard Seed"], a:"The Barren Fig Tree"},
+    {t:"mc", ref:"Matthew 18:12-14", q:"The Parable of the Lost Sheep in Matthew illustrates God's will that none of these \"little ones\" should do what?", opts:["Perish","Be forgotten","Wander alone","Go unnoticed"], a:"Perish"},
+    {t:"mc", ref:"Luke 7:41-43", q:"In a brief parable to Simon the Pharisee, Jesus compares two debtors to illustrate what principle?", opts:["Greater forgiveness produces greater love","Debts must always be repaid","Only the wealthy can be forgiven","Forgiveness must be earned"], a:"Greater forgiveness produces greater love"},
+    {t:"mc", ref:"Matthew 25:31-46", q:"Which parable-like judgment scene separates \"sheep\" from \"goats\" based on how they treated the needy?", opts:["The Sheep and the Goats","The Ten Virgins","The Talents","The Wedding Feast"], a:"The Sheep and the Goats"},
+  ]},
+"Heroes of Faith": { easy: [
+    {t:"mc", ref:"Hebrews 11:7", q:"Which Hebrews 11 hero of faith built an ark despite no sign of rain?", opts:["Noah","Abraham","Enoch","Moses"], a:"Noah"},
+    {t:"mc", ref:"Hebrews 11:8", q:"Which hero of faith left his home for an unknown land simply because God called him?", opts:["Abraham","Isaac","Jacob","Lot"], a:"Abraham"},
+    {t:"mc", ref:"Hebrews 11:17", q:"Which hero of faith was willing to offer up his own son in obedience to God?", opts:["Abraham","Isaac","Jacob","Noah"], a:"Abraham"},
+    {t:"mc", ref:"Hebrews 11:23", q:"Which hero of faith's parents hid him as a baby in defiance of a king's death decree?", opts:["Moses","Samuel","David","Joseph"], a:"Moses"},
+    {t:"mc", ref:"Hebrews 11:31", q:"Which woman of faith hid Israelite spies in Jericho?", opts:["Rahab","Deborah","Ruth","Esther"], a:"Rahab"},
+    {t:"mc", ref:"Hebrews 11:30", q:"By faith, what happened to the walls of Jericho?", opts:["They fell after Israel marched around them","They were never breached","They were climbed by spies","They crumbled from an earthquake"], a:"They fell after Israel marched around them"},
+    {t:"mc", ref:"Hebrews 11:5", q:"Which man of faith was taken up to heaven without dying?", opts:["Enoch","Elijah","Moses","Noah"], a:"Enoch"},
+    {t:"mc", ref:"Daniel 6", q:"Which man of faith was thrown into a den of lions for praying to God?", opts:["Daniel","Shadrach","Jonah","Elijah"], a:"Daniel"},
+    {t:"mc", ref:"Daniel 3", q:"Which three men of faith were thrown into a fiery furnace and survived unharmed?", opts:["Shadrach, Meshach, and Abednego","Daniel's three friends, unnamed","The three wise men","Hananiah's sons"], a:"Shadrach, Meshach, and Abednego"},
+    {t:"mc", ref:"1 Samuel 17", q:"Which young hero of faith defeated a giant with only a sling and a stone?", opts:["David","Samuel","Saul","Jonathan"], a:"David"},
+  ], medium: [
+    {t:"mc", ref:"Hebrews 11:11", q:"Which woman of faith received power to conceive a child even though she was past the age for it?", opts:["Sarah","Rebekah","Hannah","Elizabeth"], a:"Sarah"},
+    {t:"mc", ref:"Hebrews 11:24-27", q:"Which hero of faith refused to be called Pharaoh's grandson, choosing to suffer with God's people instead?", opts:["Moses","Joseph","Joshua","Caleb"], a:"Moses"},
+    {t:"mc", ref:"Hebrews 11:4", q:"Which hero of faith offered God a more acceptable sacrifice than his brother and, though he died, \"still speaks\"?", opts:["Abel","Cain","Seth","Enoch"], a:"Abel"},
+    {t:"mc", ref:"Judges 6-7", q:"Which judge of Israel, listed among the faithful in Hebrews 11, defeated a vast army with only 300 men?", opts:["Gideon","Samson","Barak","Jephthah"], a:"Gideon"},
+    {t:"mc", ref:"Judges 13-16", q:"Which judge, also named in Hebrews 11, drew his great strength from an uncut-hair Nazirite vow?", opts:["Samson","Gideon","Ehud","Othniel"], a:"Samson"},
+    {t:"mc", ref:"Ruth 1:16", q:"Which foreign woman of faith chose to leave her homeland, declaring \"your God my God\"?", opts:["Ruth","Rahab","Orpah","Tamar"], a:"Ruth"},
+    {t:"mc", ref:"1 Kings 17-18", q:"Which prophet of great faith confronted 450 prophets of Baal on Mount Carmel?", opts:["Elijah","Elisha","Isaiah","Samuel"], a:"Elijah"},
+    {t:"mc", ref:"Esther 4:16", q:"Which woman of faith risked her life by approaching the king uninvited to save her people?", opts:["Esther","Ruth","Deborah","Abigail"], a:"Esther"},
+    {t:"mc", ref:"Genesis 39", q:"Which hero of faith remained faithful to God even after being falsely imprisoned in Egypt?", opts:["Joseph","Daniel","Moses","Nehemiah"], a:"Joseph"},
+    {t:"mc", ref:"Nehemiah 1-6", q:"Which man of faith left a comfortable royal position to rebuild Jerusalem's broken walls?", opts:["Nehemiah","Ezra","Zerubbabel","Haggai"], a:"Nehemiah"},
+  ], hard: [
+    {t:"mc", ref:"Hebrews 11:1", q:"How does Hebrews 11 famously define faith?", opts:["\"The assurance of things hoped for, the conviction of things not seen\"","Belief without any evidence","Trust earned through good works","Confidence in one's own strength"], a:"\"The assurance of things hoped for, the conviction of things not seen\""},
+    {t:"mc", ref:"Hebrews 11:13", q:"Hebrews 11 says many heroes of faith died without receiving the promised things, instead calling themselves what on earth?", opts:["\"Strangers and exiles\"","\"Kings and priests\"","\"Conquerors\"","\"Servants of the law\""], a:"\"Strangers and exiles\""},
+    {t:"mc", ref:"Hebrews 11:32-38", q:"Hebrews 11's closing verses briefly honor many more, including some who were sawn in two or killed by the sword, for what reason?", opts:["Their unwavering faith despite suffering","Their military conquests","Their wealth given to the poor","Their priestly lineage"], a:"Their unwavering faith despite suffering"},
+    {t:"mc", ref:"Genesis 22:1-14", q:"At the last moment, what did God provide in place of Isaac on the altar?", opts:["A ram caught in a thicket","Nothing—Isaac was spared without substitute","A lamb Abraham had brought","An angel took Isaac's place"], a:"A ram caught in a thicket"},
+    {t:"mc", ref:"Joshua 2,6", q:"Rahab's faith in hiding Israel's spies is later honored in which New Testament genealogy and epistle?", opts:["Matthew's genealogy of Jesus and the book of James","Luke's genealogy only","Mark's Gospel only","Revelation's list of overcomers"], a:"Matthew's genealogy of Jesus and the book of James"},
+    {t:"mc", ref:"1 Samuel 17:45", q:"Facing Goliath, David declared he came in the name of whom, rather than relying on weapons?", opts:["The LORD of hosts","His own courage","King Saul's army","His brothers"], a:"The LORD of hosts"},
+    {t:"mc", ref:"Daniel 3:17-18", q:"Before being thrown into the furnace, what did Shadrach, Meshach, and Abednego say even if God did not rescue them?", opts:["They would still not worship the king's idol","They would ask for mercy","They would flee instead","They would recant quietly"], a:"They would still not worship the king's idol"},
+    {t:"mc", ref:"Job 1-2,42", q:"Despite catastrophic loss, which Old Testament figure is held up as a model of enduring faith and is later restored twofold?", opts:["Job","Jonah","Elijah","Jeremiah"], a:"Job"},
+    {t:"mc", ref:"2 Kings 2:9-14", q:"Which prophet's faith was rewarded with a \"double portion\" of his mentor Elijah's spirit?", opts:["Elisha","Jehu","Gehazi","Obadiah"], a:"Elisha"},
+    {t:"mc", ref:"Acts 7:54-60", q:"Which early church figure's faith held firm even as he was stoned to death, the first Christian martyr?", opts:["Stephen","James","Philip","Barnabas"], a:"Stephen"},
+  ]},
+"Women of the Bible": { easy: [
+    {t:"mc", ref:"Genesis 2:21-22", q:"Who was the first woman, formed by God from Adam's rib?", opts:["Eve","Sarah","Rachel","Rebekah"], a:"Eve"},
+    {t:"mc", ref:"Exodus 2", q:"Who was Moses' sister, who watched his basket on the Nile?", opts:["Miriam","Zipporah","Jochebed","Deborah"], a:"Miriam"},
+    {t:"mc", ref:"Ruth 1", q:"Which foreign woman left her homeland of Moab to follow her mother-in-law Naomi?", opts:["Ruth","Orpah","Rahab","Tamar"], a:"Ruth"},
+    {t:"mc", ref:"Esther", q:"Which Jewish woman became queen of Persia and saved her people from destruction?", opts:["Esther","Ruth","Deborah","Judith"], a:"Esther"},
+    {t:"mc", ref:"Judges 4", q:"Which woman judged Israel and led them to victory as a prophetess?", opts:["Deborah","Jael","Huldah","Miriam"], a:"Deborah"},
+    {t:"mc", ref:"1 Samuel 1", q:"Who was Samuel's mother, who prayed fervently for a son and dedicated him to the LORD?", opts:["Hannah","Naomi","Abigail","Michal"], a:"Hannah"},
+    {t:"mc", ref:"Luke 1", q:"Which woman was told by the angel Gabriel that she would give birth to Jesus?", opts:["Mary","Elizabeth","Anna","Martha"], a:"Mary"},
+    {t:"mc", ref:"Luke 1", q:"Which elderly relative of Mary, also visited by Gabriel's news, gave birth to John the Baptist?", opts:["Elizabeth","Anna","Joanna","Salome"], a:"Elizabeth"},
+    {t:"mc", ref:"John 11", q:"Which sister of Lazarus ran out to meet Jesus first, professing faith even amid grief?", opts:["Martha","Mary","Salome","Joanna"], a:"Martha"},
+    {t:"mc", ref:"John 20:11-18", q:"Who was the first person to see the risen Jesus at the tomb?", opts:["Mary Magdalene","Peter","John","Mary the mother of Jesus"], a:"Mary Magdalene"},
+  ], medium: [
+    {t:"mc", ref:"Genesis 16,21", q:"Who was Hagar, Sarah's servant, in relation to Abraham?", opts:["The mother of his son Ishmael","His first wife","His sister","A prophetess"], a:"The mother of his son Ishmael"},
+    {t:"mc", ref:"Genesis 29", q:"Jacob worked seven years for Laban hoping to marry Rachel but was tricked into marrying which sister first?", opts:["Leah","Dinah","Tamar","Zilpah"], a:"Leah"},
+    {t:"mc", ref:"Judges 4:17-22", q:"Which woman drove a tent peg through the head of the enemy commander Sisera?", opts:["Jael","Deborah","Delilah","Jezebel"], a:"Jael"},
+    {t:"mc", ref:"Judges 16", q:"Which woman discovered the secret of Samson's strength and had his hair cut?", opts:["Delilah","Jael","Deborah","Michal"], a:"Delilah"},
+    {t:"mc", ref:"1 Samuel 25", q:"Which wise woman intervened to stop David from taking revenge on her foolish husband Nabal, later marrying David?", opts:["Abigail","Michal","Bathsheba","Ahinoam"], a:"Abigail"},
+    {t:"mc", ref:"2 Samuel 11", q:"Whose husband Uriah did David have killed after taking her as his own wife?", opts:["Bathsheba's","Michal's","Abigail's","Tamar's"], a:"Bathsheba's"},
+    {t:"mc", ref:"1 Kings 17", q:"Which widow fed Elijah from a jar of flour and jug of oil that never ran out?", opts:["The widow of Zarephath","The widow of Nain","The Shunammite woman","Naaman's wife"], a:"The widow of Zarephath"},
+    {t:"mc", ref:"2 Kings 4:8-37", q:"Which woman did Elisha help, promising she would bear a son whom he later raised from death?", opts:["The Shunammite woman","The widow of Zarephath","Naaman's wife","The queen mother"], a:"The Shunammite woman"},
+    {t:"mc", ref:"2 Kings 11", q:"Which usurping queen of Judah killed royal heirs to seize the throne, until a hidden boy-king was crowned?", opts:["Athaliah","Jezebel","Maacah","Nehushta"], a:"Athaliah"},
+    {t:"mc", ref:"Acts 16:14-15", q:"Which businesswoman in Philippi, a seller of purple cloth, became one of Paul's first European converts?", opts:["Lydia","Priscilla","Phoebe","Lois"], a:"Lydia"},
+  ], hard: [
+    {t:"mc", ref:"Genesis 38", q:"Which woman disguised herself to secure justice from her father-in-law Judah, later becoming an ancestor of Jesus?", opts:["Tamar","Dinah","Leah","Rebekah"], a:"Tamar"},
+    {t:"mc", ref:"Numbers 27:1-7", q:"Which five sisters successfully petitioned Moses for the right to inherit their father's land, having no brothers?", opts:["The daughters of Zelophehad","The daughters of Laban","The daughters of Jethro","The daughters of Reuel"], a:"The daughters of Zelophehad"},
+    {t:"mc", ref:"Joshua 2", q:"Which Canaanite woman's faith in hiding Israel's spies earned her a place in Jesus' genealogy?", opts:["Rahab","Achsah","Jael","Delilah"], a:"Rahab"},
+    {t:"mc", ref:"2 Samuel 20:14-22", q:"Which wise woman of Abel negotiated with Joab to spare her city by having a rebel's head thrown over the wall?", opts:["An unnamed \"wise woman\" of Abel","Abigail","Rizpah","Michal"], a:"An unnamed \"wise woman\" of Abel"},
+    {t:"mc", ref:"Acts 9:36-41", q:"Which disciple named Tabitha (Dorcas) did Peter raise from the dead in Joppa?", opts:["Tabitha/Dorcas","Lydia","Priscilla","Phoebe"], a:"Tabitha/Dorcas"},
+    {t:"mc", ref:"Romans 16:1", q:"Which woman is named a deacon/servant of the church, likely delivering Paul's letter to the Romans?", opts:["Phoebe","Priscilla","Junia","Lydia"], a:"Phoebe"},
+    {t:"mc", ref:"Acts 18:2,26", q:"Which woman, alongside her husband Aquila, helped instruct Apollos more accurately in the faith?", opts:["Priscilla","Lydia","Phoebe","Junia"], a:"Priscilla"},
+    {t:"mc", ref:"Luke 2:36-38", q:"Which elderly prophetess recognized the infant Jesus as the Messiah at the Temple?", opts:["Anna","Elizabeth","Mary the mother of James","Joanna"], a:"Anna"},
+    {t:"mc", ref:"2 Timothy 1:5", q:"Timothy's sincere faith is traced through his mother Eunice and which grandmother?", opts:["Lois","Naomi","Elizabeth","Priscilla"], a:"Lois"},
+    {t:"mc", ref:"Genesis 19:26", q:"What happened to Lot's wife when she disobeyed and looked back at the destruction of Sodom?", opts:["She turned into a pillar of salt","She was struck blind","She died instantly","She turned to stone"], a:"She turned into a pillar of salt"},
+  ]},
+"Promises of God": { easy: [
+    {t:"order", ref:"Psalm 23:1", verse:"The LORD is my shepherd; I shall not want.", q:"Arrange the verse in order:"},
+    {t:"fill", ref:"Joshua 1:9", q:"\"...Be strong and courageous. Do not be frightened, and do not be dismayed, for the LORD your God is with you wherever you ___.\"", opts:["go","walk","travel","wander"], a:"go"},
+    {t:"fill", ref:"Jeremiah 29:11", q:"\"For I know the plans I have for you... plans to give you a future and a ___.\"", opts:["hope","home","reward","name"], a:"hope"},
+    {t:"fill", ref:"Deuteronomy 31:6", q:"\"...for it is the LORD your God who goes with you. He will not leave you or ___ you.\"", opts:["forsake","forget","abandon","betray"], a:"forsake"},
+    {t:"fill", ref:"Romans 8:28", q:"\"And we know that for those who love God all things work together for ___.\"", opts:["good","peace","joy","glory"], a:"good"},
+    {t:"order", ref:"John 3:16", verse:"For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.", q:"Arrange the verse in order:"},
+    {t:"fill", ref:"Isaiah 41:10", q:"\"fear not, for I am with you; be not ___, for I am your God.\"", opts:["dismayed","afraid","troubled","alone"], a:"dismayed"},
+    {t:"mc", ref:"Genesis 9:11-13", q:"Which promise did God give Noah, symbolized by a rainbow, never to flood the whole earth again?", opts:["The Noahic Covenant","The Davidic Covenant","The Abrahamic Covenant","The Mosaic Covenant"], a:"The Noahic Covenant"},
+    {t:"mc", ref:"Genesis 12:2,17:5", q:"God promised Abraham he would become the father of what?", opts:["A multitude of nations","A single great kingdom","Twelve sons exactly","A priestly line only"], a:"A multitude of nations"},
+    {t:"fill", ref:"Matthew 28:20", q:"\"...And behold, I am with you always, to the end of the ___.\"", opts:["age","world","earth","story"], a:"age"},
+  ], medium: [
+    {t:"fill", ref:"Philippians 4:13", q:"\"I can do all things through him who ___ me.\"", opts:["strengthens","saves","loves","calls"], a:"strengthens"},
+    {t:"fill", ref:"Philippians 4:19", q:"\"And my God will ___ every need of yours according to his riches in glory in Christ Jesus.\"", opts:["supply","meet","provide","fulfill"], a:"supply"},
+    {t:"fill", ref:"1 Corinthians 10:13", q:"\"...God is faithful, and he will not let you be tempted beyond your ___.\"", opts:["ability","strength","understanding","limit"], a:"ability"},
+    {t:"fill", ref:"2 Peter 3:9", q:"\"...but is patient toward you, not wishing that any should ___, but that all should reach repentance.\"", opts:["perish","fall","fail","stumble"], a:"perish"},
+    {t:"fill", ref:"John 14:1", q:"\"Let not your hearts be troubled. Believe in God; believe also in ___.\"", opts:["me","him","the Spirit","the Father"], a:"me"},
+    {t:"fill", ref:"Isaiah 40:31", q:"\"...they shall mount up with wings like ___...\"", opts:["eagles","doves","angels","the wind"], a:"eagles"},
+    {t:"fill", ref:"Romans 10:13", q:"\"For 'everyone who calls on the name of the Lord will be ___.'\"", opts:["saved","heard","known","blessed"], a:"saved"},
+    {t:"fill", ref:"Hebrews 13:5", q:"\"...for he has said, 'I will never leave you nor ___.'\"", opts:["forsake","abandon","fail","betray"], a:"forsake"},
+    {t:"mc", ref:"2 Samuel 7", q:"God's promise to David that his throne would be established forever is known as what?", opts:["The Davidic Covenant","The New Covenant","The Noahic Covenant","The Abrahamic Covenant"], a:"The Davidic Covenant"},
+    {t:"mc", ref:"Jeremiah 31:31-34", q:"Jeremiah prophesied a \"New Covenant\" in which God would do what, unlike the old covenant of stone tablets?", opts:["Write his law on people's hearts","Give a new set of stone tablets","Abolish all law entirely","Require stricter sacrifices"], a:"Write his law on people's hearts"},
+  ], hard: [
+    {t:"fill", ref:"Isaiah 55:11", q:"\"...it shall not return to me empty, but it shall accomplish that which I ___.\"", opts:["purpose","desire","speak","command"], a:"purpose"},
+    {t:"fill", ref:"2 Corinthians 12:9", q:"\"...My grace is sufficient for you, for my power is made perfect in ___.\"", opts:["weakness","suffering","trial","humility"], a:"weakness"},
+    {t:"fill", ref:"1 John 1:9", q:"\"If we confess our sins, he is faithful and just to forgive us our sins and to cleanse us from all ___.\"", opts:["unrighteousness","wickedness","evil","sin alone"], a:"unrighteousness"},
+    {t:"fill", ref:"Revelation 21:4", q:"\"He will wipe away every ___ from their eyes, and death shall be no more.\"", opts:["tear","sorrow","fear","doubt"], a:"tear"},
+    {t:"mc", ref:"Genesis 12:3", q:"God's covenant promise to Abraham included land, descendants, and what universal blessing?", opts:["All the families of the earth would be blessed through him","Only Israel would be blessed","Only his descendants would prosper","No blessing beyond his own family"], a:"All the families of the earth would be blessed through him"},
+    {t:"mc", ref:"Hebrews 6:13", q:"Hebrews 6:13-18 says God's promises are doubly certain because he swore by what, since nothing greater existed?", opts:["Himself","The angels","The Temple","The prophets"], a:"Himself"},
+    {t:"fill", ref:"1 Thessalonians 4:16-17", q:"\"...and the dead in Christ will rise ___.\"", opts:["first","again","to glory","in power"], a:"first"},
+    {t:"mc", ref:"2 Peter 1:4", q:"What promise does 2 Peter 1:4 say believers receive through God's precious promises?", opts:["Becoming partakers of the divine nature","Immediate earthly wealth","Freedom from all suffering","A guaranteed long life"], a:"Becoming partakers of the divine nature"},
+    {t:"fill", ref:"Lamentations 3:22-23", q:"\"...his mercies... are new every ___.\"", opts:["morning","hour","day","moment"], a:"morning"},
+    {t:"mc", ref:"Joel 2:28,Acts 2:16-17", q:"God's promise in Joel 2:28, that He would pour out His Spirit on \"all flesh,\" is explicitly said in Acts to be fulfilled at what event?", opts:["Pentecost","The Transfiguration","The Ascension","The Last Supper"], a:"Pentecost"},
+  ]},
+"Names & Titles of God": { easy: [
+    {t:"mc", ref:"Exodus 3:14", q:"What name did God give Moses at the burning bush, meaning roughly \"I am who I am\"?", opts:["I AM WHO I AM (YHWH)","El Shaddai","Adonai","The Almighty"], a:"I AM WHO I AM (YHWH)"},
+    {t:"mc", ref:"Isaiah 7:14,Matthew 1:23", q:"What title for Jesus means \"God with us,\" prophesied in Isaiah?", opts:["Immanuel","Messiah","Wonderful Counselor","Prince of Peace"], a:"Immanuel"},
+    {t:"mc", ref:"Psalm 23:1", q:"In Psalm 23, God is described under what pastoral image?", opts:["Shepherd","King","Judge","Warrior"], a:"Shepherd"},
+    {t:"mc", ref:"John 1:29", q:"What title does John the Baptist give Jesus when he first sees him, pointing to his sacrificial role?", opts:["The Lamb of God","The Son of David","The Holy One of Israel","The Bridegroom"], a:"The Lamb of God"},
+    {t:"mc", ref:"general", q:"What name for God, meaning \"Lord of Hosts\" or \"Almighty,\" is used frequently throughout the Old Testament, especially the prophets?", opts:["The LORD of hosts (Yahweh Sabaoth)","El Elyon","Adonai alone","El Roi"], a:"The LORD of hosts (Yahweh Sabaoth)"},
+    {t:"mc", ref:"Isaiah 9:6", q:"Isaiah 9:6 gives several titles to the coming child, including \"Wonderful Counselor\" and which other famous title?", opts:["Mighty God","King of Kings","Lamb of God","Son of Man"], a:"Mighty God"},
+    {t:"mc", ref:"John 8:12", q:"What title does Jesus use for himself when he says \"I am the ___ of the world,\" promising light instead of darkness?", opts:["Light","Door","Vine","Way"], a:"Light"},
+    {t:"mc", ref:"John 20:28", q:"What title did Thomas use for Jesus upon seeing his resurrected, wounded body?", opts:["\"My Lord and my God!\"","\"The Christ!\"","\"Rabbi!\"","\"The Son of Man!\""], a:"\"My Lord and my God!\""},
+    {t:"mc", ref:"Revelation 19:16", q:"Revelation describes Jesus returning with the title written on his robe and thigh. What is it?", opts:["\"King of kings and Lord of lords\"","\"The Word of God\"","\"The Lamb of God\"","\"The Alpha and Omega\""], a:"\"King of kings and Lord of lords\""},
+    {t:"mc", ref:"Revelation 1:8,22:13", q:"What self-description does God give at the start and end of Revelation, meaning the first and last letters of the Greek alphabet?", opts:["The Alpha and the Omega","The Lion and the Lamb","The Root and the Branch","The Door and the Way"], a:"The Alpha and the Omega"},
+  ], medium: [
+    {t:"mc", ref:"Genesis 17:1", q:"What Hebrew name, meaning \"God Almighty,\" was commonly used for God in the patriarchal era, especially with Abraham?", opts:["El Shaddai","Yahweh Sabaoth","El Elyon","Adonai"], a:"El Shaddai"},
+    {t:"mc", ref:"Genesis 16:13", q:"What name did Hagar give God after he saw her in the wilderness, meaning \"God who sees me\"?", opts:["El Roi","El Shaddai","El Elyon","El Olam"], a:"El Roi"},
+    {t:"mc", ref:"Genesis 14:18-20", q:"What title for God, meaning \"Most High,\" is used by Melchizedek when blessing Abram?", opts:["El Elyon","El Shaddai","Adonai","El Roi"], a:"El Elyon"},
+    {t:"fill", ref:"John 14:6", q:"\"I am the way, and the truth, and the ___. No one comes to the Father except through me.\"", opts:["life","light","door","vine"], a:"life"},
+    {t:"fill", ref:"John 10:11", q:"\"I am the good ___. The good shepherd lays down his life for the sheep.\"", opts:["shepherd","teacher","master","king"], a:"shepherd"},
+    {t:"mc", ref:"John 6:35", q:"What title does Jesus apply to himself in John 6:35, describing himself as sustenance for the soul?", opts:["The Bread of Life","The Living Water","The True Vine","The Light of the World"], a:"The Bread of Life"},
+    {t:"mc", ref:"John 15:1", q:"What title does Jesus give himself in John 15:1, describing believers as branches connected to him?", opts:["The True Vine","The Good Shepherd","The Door","The Bread of Life"], a:"The True Vine"},
+    {t:"mc", ref:"John 10:9", q:"What title does Jesus use in John 10:9, describing himself as the only way into the sheepfold?", opts:["The Door","The Vine","The Light","The Rock"], a:"The Door"},
+    {t:"mc", ref:"various,Daniel 7:13", q:"Jesus frequently refers to himself using what title, drawn from Daniel's prophecy and emphasizing his humanity?", opts:["Son of Man","Son of David","Rabbi","Teacher"], a:"Son of Man"},
+    {t:"mc", ref:"John 14:16,26", q:"What title for the Holy Spirit, used by Jesus in John 14, means \"Helper\" or \"Comforter\"?", opts:["The Paraclete (Helper/Comforter)","The Dove","The Seal","The Advocate for sinners"], a:"The Paraclete (Helper/Comforter)"},
+  ], hard: [
+    {t:"mc", ref:"general", q:"What ancient covenant name of God (YHWH) is traditionally considered too sacred to pronounce aloud in Jewish tradition, often rendered \"LORD\" in all caps in English Bibles?", opts:["Yahweh / the Tetragrammaton","Elohim","Adonai","El Shaddai"], a:"Yahweh / the Tetragrammaton"},
+    {t:"mc", ref:"Hebrews 5-7,Genesis 14", q:"What title does Hebrews give Jesus, borrowed from the mysterious king-priest of Salem who blessed Abraham?", opts:["A priest \"after the order of Melchizedek\"","The Son of David","The Lamb of God","The Root of Jesse"], a:"A priest \"after the order of Melchizedek\""},
+    {t:"mc", ref:"Genesis 1:1", q:"What general Hebrew name for God, used throughout Genesis 1, is plural in form yet refers to the one true God?", opts:["Elohim","Yahweh","Adonai","El Shaddai"], a:"Elohim"},
+    {t:"mc", ref:"Genesis 21:33", q:"What title, meaning \"everlasting God,\" did Abraham use when he planted a tree and called on the LORD at Beersheba?", opts:["El Olam","El Shaddai","El Elyon","El Roi"], a:"El Olam"},
+    {t:"mc", ref:"Colossians 1:15", q:"Colossians 1:15 calls Christ \"the image of the invisible God\" and what else, regarding creation?", opts:["The firstborn of all creation","The last of all creation","A created being like angels","The founder of the church only"], a:"The firstborn of all creation"},
+    {t:"mc", ref:"Hebrews 1:3", q:"What title does Hebrews 1:3 use to describe Christ in relation to God's glory?", opts:["The radiance of the glory of God","The shadow of the glory of God","A reflection of the Father's will","The messenger of glory"], a:"The radiance of the glory of God"},
+    {t:"mc", ref:"Revelation 5:5-6", q:"What title for Jesus appears in Revelation 5, describing him as both conquering and sacrificial?", opts:["The Lion of the tribe of Judah and the Lamb who was slain","The Alpha and Omega only","The Root of David only","The Ancient of Days"], a:"The Lion of the tribe of Judah and the Lamb who was slain"},
+    {t:"mc", ref:"Daniel 7:9", q:"What title, meaning \"Ancient of Days,\" appears in Daniel's vision of God enthroned in judgment?", opts:["The Ancient of Days","The Son of Man","The Most High alone","The Watcher"], a:"The Ancient of Days"},
+    {t:"mc", ref:"John 1:1", q:"John 1:1 identifies Jesus before his incarnation by what title, emphasizing his eternal, divine nature?", opts:["The Word (Logos)","The Light of Israel","The Son of Man","The Lamb of God"], a:"The Word (Logos)"},
+    {t:"mc", ref:"general", q:"What title for God, meaning \"my Lord\" or \"my Master,\" is often substituted when reading aloud for the sacred name YHWH in Jewish tradition?", opts:["Adonai","Elohim","El Shaddai","El Elyon"], a:"Adonai"},
   ]}
 };
 const ALL_BOOKS = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
+const ALL_TOPICS = ["Miracles of Jesus","Parables of Jesus","Heroes of Faith","Women of the Bible","Promises of God","Names & Titles of God"];
+const VERSE_OF_DAY = [
+  {verse:"In the beginning, God created the heavens and the earth.", ref:"Genesis 1:1", thought:"Before anything else existed, God was already there."},
+  {verse:"And God said, \"Let there be light,\" and there was light.", ref:"Genesis 1:3", thought:"His word alone brings light into darkness."},
+  {verse:"The LORD is my shepherd; I shall not want.", ref:"Psalm 23:1", thought:"Let him lead today — you won't lack what you need."},
+  {verse:"Be still, and know that I am God.", ref:"Psalm 46:10", thought:"Stillness is where you remember who's really in control."},
+  {verse:"This is the day that the LORD has made; let us rejoice and be glad in it.", ref:"Psalm 118:24", thought:"Today is a gift — meet it with gladness."},
+  {verse:"For to us a child is born, to us a son is given.", ref:"Isaiah 9:6", thought:"The promise of Christmas started centuries before the manger."},
+  {verse:"Jesus wept.", ref:"John 11:35", thought:"Even God in flesh grieved with those he loved."},
+  {verse:"I am the bread of life.", ref:"John 6:35", thought:"He satisfies what nothing else can fill."},
+  {verse:"For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.", ref:"John 3:16", thought:"The whole gospel fits in one verse."},
+  {verse:"There is therefore now no condemnation for those who are in Christ Jesus.", ref:"Romans 8:1", thought:"In Christ, the verdict is already settled."},
+  {verse:"For the wages of sin is death, but the free gift of God is eternal life.", ref:"Romans 6:23", thought:"One path is earned, one is given — choose the gift."},
+  {verse:"Love is patient and kind; love does not envy or boast.", ref:"1 Corinthians 13:4", thought:"Real love looks like patience before it looks like feelings."},
+  {verse:"For by grace you have been saved through faith.", ref:"Ephesians 2:8", thought:"You didn't earn it, and you never could."},
+  {verse:"I can do all things through him who strengthens me.", ref:"Philippians 4:13", thought:"Not your strength — his, borrowed for today."},
+  {verse:"Let every person be quick to hear, slow to speak, slow to anger.", ref:"James 1:19", thought:"Good advice for every conversation you'll have today."},
+  {verse:"God is love.", ref:"1 John 4:8", thought:"Three words that define everything else about him."},
+  {verse:"You shall love the LORD your God with all your heart and with all your soul and with all your might.", ref:"Deuteronomy 6:5", thought:"Not partial love — all of you, all in."},
+  {verse:"A friend loves at all times, and a brother is born for adversity.", ref:"Proverbs 17:17", thought:"True friendship shows up hardest when it's hardest."},
+  {verse:"Iron sharpens iron, and one man sharpens another.", ref:"Proverbs 27:17", thought:"Who you spend time with shapes who you become."},
+  {verse:"Blessed are the meek, for they shall inherit the earth.", ref:"Matthew 5:5", thought:"Gentleness isn't weakness — it's a quiet kind of strength."},
+  {verse:"Judge not, that you be not judged.", ref:"Matthew 7:1", thought:"The measuring stick you use gets used on you too."},
+  {verse:"For where two or three are gathered in my name, there am I among them.", ref:"Matthew 18:20", thought:"You're never really praying alone."},
+  {verse:"Vanity of vanities, says the Preacher, vanity of vanities! All is vanity.", ref:"Ecclesiastes 1:2", thought:"Chasing the wind gets old — chase something eternal instead."},
+  {verse:"For everything there is a season, and a time for every matter under heaven:", ref:"Ecclesiastes 3:1", thought:"Whatever season you're in, it isn't forever."},
+];
 
 function bookHasType(book, type){
   const b = BANK[book];
@@ -4458,15 +4700,42 @@ const screens = ['stepBook','stepMode','stepDiff','game','result'];
 function showScreen(id){ screens.forEach(s=>document.getElementById(s).classList.toggle('hidden', s!==id)); }
 
 const bookGrid = document.getElementById('bookGrid');
-ALL_BOOKS.forEach(b=>{
-  const btn = document.createElement('button');
-  btn.className = 'book-chip';
-  btn.textContent = b;
-  const best = Object.keys(save.stars).filter(k=>k.startsWith(b+'||')).reduce((m,k)=>Math.max(m, save.stars[k]),0);
-  if(best>0){ const s = document.createElement('span'); s.className='badge'; s.textContent = '⭐'+best; btn.appendChild(s); }
-  btn.onclick = ()=> selectBook(b);
-  bookGrid.appendChild(btn);
+let currentCategory = 'books';
+function renderBookGrid(){
+  bookGrid.innerHTML = '';
+  const list = currentCategory === 'books' ? ALL_BOOKS : ALL_TOPICS;
+  list.forEach(b=>{
+    const btn = document.createElement('button');
+    btn.className = 'book-chip';
+    btn.textContent = b;
+    const best = Object.keys(save.stars).filter(k=>k.startsWith(b+'||')).reduce((m,k)=>Math.max(m, save.stars[k]),0);
+    if(best>0){ const s = document.createElement('span'); s.className='badge'; s.textContent = '⭐'+best; btn.appendChild(s); }
+    btn.onclick = ()=> selectBook(b);
+    bookGrid.appendChild(btn);
+  });
+}
+document.querySelectorAll('#categoryTabs .chip').forEach(tab=>{
+  tab.onclick = ()=>{
+    document.querySelectorAll('#categoryTabs .chip').forEach(c=>c.classList.remove('selected'));
+    tab.classList.add('selected');
+    currentCategory = tab.dataset.cat;
+    renderBookGrid();
+  };
 });
+renderBookGrid();
+
+function dayOfYear(){
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  return Math.floor((now - start) / 86400000);
+}
+(function renderDailyVerse(){
+  const v = VERSE_OF_DAY[dayOfYear() % VERSE_OF_DAY.length];
+  document.getElementById('dailyVerseText').textContent = '"' + v.verse + '"';
+  document.getElementById('dailyVerseRef').textContent = v.ref;
+  document.getElementById('dailyVerseThought').textContent = v.thought;
+})();
+
 function selectBook(b){
   chosenBook = b;
   document.getElementById('modeBookLabel').textContent = b;
